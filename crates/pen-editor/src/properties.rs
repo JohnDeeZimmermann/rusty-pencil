@@ -145,11 +145,14 @@ impl Editor {
 
     pub(crate) fn commit_drawing(&mut self, command: Command, id: ElementId) -> Redraw {
         let before = self.selection.clone();
-        if !self.settings.tool_lock {
+        // The pen stays armed like Excalidraw's: strokes come in runs, so it never hands
+        // over to selection.
+        let keep_tool = self.settings.tool_lock || self.tool == Tool::Freedraw;
+        if !keep_tool {
             self.selection = Selection::only(id);
         }
         if self.execute(command, before.clone()) {
-            if !self.settings.tool_lock {
+            if !keep_tool {
                 self.tool = Tool::Select;
             }
             Redraw::Scene

@@ -326,3 +326,17 @@ fn point_snapping_survives_camera_changes_and_handles_stay_in_screen_points() {
     let steps = (b.y - a.y).atan2(b.x - a.x).to_degrees() / 15.0;
     assert!((steps - steps.round()).abs() < 1e-3);
 }
+
+#[test]
+fn pen_stays_armed_after_a_stroke_without_tool_lock() {
+    let mut ed = editor(Tool::Freedraw);
+    ed.settings.tool_lock = false;
+    draw(&mut ed);
+    assert_eq!(ed.tool(), Tool::Freedraw);
+    assert!(ed.selection().is_empty(), "a stroke doesn't select itself");
+    down(&mut ed, p(200.0, 200.0));
+    motion(&mut ed, p(300.0, 260.0));
+    up(&mut ed, p(300.0, 260.0));
+    assert_eq!(ed.document().elements().len(), 2);
+    assert_eq!(ed.tool(), Tool::Freedraw);
+}
