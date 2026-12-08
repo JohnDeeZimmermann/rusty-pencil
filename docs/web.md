@@ -47,7 +47,7 @@ patching in `build.sh` too.
 
 ## Hosted on GitHub Pages
 
-Every push to `main` publishes the release build to
+Once a day (03:00 UTC), the latest `main` is published as a release build to
 [johndeezimmermann.github.io/rusty-pencil/](https://johndeezimmermann.github.io/rusty-pencil/), so curious visitors can open the app without
 installing anything. The workflow in `.github/workflows/pages.yml` installs the pinned
 toolchain, the matching `wasm-bindgen` CLI and a checksummed Binaryen release, then runs the
