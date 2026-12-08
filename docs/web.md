@@ -51,8 +51,9 @@ Once a day (03:00 UTC), the latest `main` is published as a release build to
 [johndeezimmermann.github.io/rusty-pencil/](https://johndeezimmermann.github.io/rusty-pencil/), so curious visitors can open the app without
 installing anything. The workflow in `.github/workflows/pages.yml` installs the pinned
 toolchain, the matching `wasm-bindgen` CLI and a checksummed Binaryen release, then runs the
-same `build.sh` as above and deploys its output folder. It can also be started by hand from the
-Actions tab.
+same `build.sh` as above and deploys its output folder. A small first job skips the build when
+`main` still points at the commit of the last successful deploy. Starting the workflow by hand
+from the Actions tab always deploys.
 
 Because the page shell loads `app.js`, the wasm and the favicon by relative path, it works
 unchanged under the `/rusty-pencil/` subpath. Pages serves HTTPS, which WebGPU requires. Each
