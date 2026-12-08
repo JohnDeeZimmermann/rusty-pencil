@@ -181,14 +181,21 @@ fn icon(tool: Tool, ink: Srgba) -> rune::Shape {
             WorldPt::new(3.0, 16.0),
             WorldPt::new(17.0, 4.0),
         ])),
-        Tool::Freedraw => Kind::Line(Path::from_world(&[
-            WorldPt::new(2.0, 15.0),
-            WorldPt::new(6.0, 7.0),
-            WorldPt::new(9.0, 6.0),
-            WorldPt::new(10.0, 14.0),
-            WorldPt::new(13.0, 15.0),
-            WorldPt::new(18.0, 7.0),
-        ])),
+        Tool::Freedraw => {
+            // A pen tilted 45°: barrel, nib and the cap band near the top.
+            let barrel = vec![
+                [3.0, 17.0],
+                [4.5, 12.5],
+                [13.5, 3.5],
+                [16.5, 6.5],
+                [7.5, 15.5],
+                [3.0, 17.0],
+            ];
+            return rune::Shape::new()
+                .stroke(barrel, d::ICON_STROKE, c(ink))
+                .stroke(vec![[4.5, 12.5], [7.5, 15.5]], d::ICON_STROKE, c(ink))
+                .stroke(vec![[11.5, 5.5], [14.5, 8.5]], d::ICON_STROKE, c(ink));
+        }
         Tool::Rectangle => Kind::Rect(inset(2.0)),
         Tool::Diamond => Kind::Diamond(inset(1.0)),
         Tool::Ellipse => Kind::Ellipse(inset(2.0)),
