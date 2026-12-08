@@ -342,3 +342,20 @@ fn outline_styles_cycle_from_the_toolbar_without_opening_a_panel() {
         Roughness::Artist
     );
 }
+#[test]
+fn multiline_text_aligns_each_line_from_its_own_edge() {
+    let bounds = WorldRect::from_corners(WorldPt::new(100.0, 50.0), WorldPt::new(300.0, 100.0));
+    let boxed = |align| crate::text::aligned_box(bounds, align, 20.0);
+    let left = boxed(TextAlign::Left);
+    assert_eq!(left.min(), bounds.min());
+    assert!(left.width() > bounds.width());
+    let centre = boxed(TextAlign::Centre);
+    assert!((centre.centre().x - bounds.centre().x).abs() < 1e-3);
+    assert!(centre.width() > bounds.width());
+    let right = boxed(TextAlign::Right);
+    assert!((right.max().x - bounds.max().x).abs() < 1e-3);
+    assert!(right.width() > bounds.width());
+    for b in [left, centre, right] {
+        assert_eq!((b.min().y, b.max().y), (bounds.min().y, bounds.max().y));
+    }
+}

@@ -101,6 +101,23 @@ fn placed(base: El, bounds: WorldRect) -> El {
         .origin(0.0, 0.0)
 }
 
+/// The box free text lays out in, so each line aligns on its own (Rune aligns per line only
+/// in wrapped text) as it does while editing. It stretches away from the alignment edge, by
+/// the same amount on both sides when centred, so a stored width a little narrower than the
+/// laid-out text (an imported file, say) never wraps a line the author did not break.
+pub(crate) fn aligned_box(bounds: WorldRect, align: TextAlign, size: f32) -> WorldRect {
+    let slack = bounds.width().max(size) * 4.0;
+    let (left, right) = match align {
+        TextAlign::Left => (0.0, slack),
+        TextAlign::Centre => (slack / 2.0, slack / 2.0),
+        TextAlign::Right => (slack, 0.0),
+    };
+    WorldRect::from_corners(
+        WorldPt::new(bounds.min().x - left, bounds.min().y),
+        WorldPt::new(bounds.max().x + right, bounds.max().y),
+    )
+}
+
 fn backdrop(bounds: WorldRect, settings: pen_core::Settings) -> El {
     let m = LABEL_MARGIN;
     el().absolute(bounds.min().x - m, bounds.min().y - m)
@@ -193,8 +210,9 @@ pub(crate) fn paint_with_images(
                 WorldPt::ORIGIN,
                 WorldPt::new(bounds.width(), bounds.height()),
             );
+            let lines = aligned_box(local, *align, *size);
             group = match fit {
-                TextFit::Free => group.child(placed(label, local).key(format!("text-{i}"))),
+                TextFit::Free => group.child(placed(label.wrap(), lines).key(format!("text-{i}"))),
                 TextFit::Wrap => group.child(
                     vertical(placed(col(), local), *vertical_align)
                         .key(format!("text-{i}"))
@@ -202,7 +220,7 @@ pub(crate) fn paint_with_images(
                 ),
                 TextFit::Label => group
                     .child(backdrop(local, settings).key(format!("backdrop-{i}")))
-                    .child(placed(label, local).key(format!("text-{i}"))),
+                    .child(placed(label.wrap(), lines).key(format!("text-{i}"))),
             };
             root = root.child(group);
             start = i + 1;

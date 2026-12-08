@@ -1,0 +1,164 @@
+[
+  {
+    "type": "key",
+    "name": "t",
+    "t": 0.1
+  },
+  {
+    "type": "click",
+    "x": 420,
+    "y": 230,
+    "t": 0.35
+  },
+  {
+    "type": "click",
+    "key": "align-Left",
+    "t": 0.6
+  },
+  {
+    "type": "type",
+    "text": "This is a multi-line",
+    "every": 0.005,
+    "t": 0.85
+  },
+  {
+    "type": "key",
+    "name": "Enter",
+    "t": 1.1
+  },
+  {
+    "type": "type",
+    "text": "test",
+    "every": 0.005,
+    "t": 1.35
+  },
+  {
+    "type": "key",
+    "name": "Enter",
+    "t": 1.6
+  },
+  {
+    "type": "type",
+    "text": "aligned left",
+    "every": 0.005,
+    "t": 1.85
+  },
+  {
+    "type": "key",
+    "name": "Escape",
+    "t": 2.1
+  },
+  {
+    "type": "key",
+    "name": "Escape",
+    "t": 2.35
+  },
+  {
+    "type": "key",
+    "name": "t",
+    "t": 2.6
+  },
+  {
+    "type": "click",
+    "x": 420,
+    "y": 360,
+    "t": 2.85
+  },
+  {
+    "type": "click",
+    "key": "align-Centre",
+    "t": 3.1
+  },
+  {
+    "type": "type",
+    "text": "This is a multi-line",
+    "every": 0.005,
+    "t": 3.35
+  },
+  {
+    "type": "key",
+    "name": "Enter",
+    "t": 3.6
+  },
+  {
+    "type": "type",
+    "text": "test",
+    "every": 0.005,
+    "t": 3.85
+  },
+  {
+    "type": "key",
+    "name": "Enter",
+    "t": 4.1
+  },
+  {
+    "type": "type",
+    "text": "aligned centre",
+    "every": 0.005,
+    "t": 4.35
+  },
+  {
+    "type": "key",
+    "name": "Escape",
+    "t": 4.6
+  },
+  {
+    "type": "key",
+    "name": "Escape",
+    "t": 4.85
+  },
+  {
+    "type": "key",
+    "name": "t",
+    "t": 5.1
+  },
+  {
+    "type": "click",
+    "x": 420,
+    "y": 490,
+    "t": 5.35
+  },
+  {
+    "type": "click",
+    "key": "align-Right",
+    "t": 5.6
+  },
+  {
+    "type": "type",
+    "text": "This is a multi-line",
+    "every": 0.005,
+    "t": 5.85
+  },
+  {
+    "type": "key",
+    "name": "Enter",
+    "t": 6.1
+  },
+  {
+    "type": "type",
+    "text": "test",
+    "every": 0.005,
+    "t": 6.35
+  },
+  {
+    "type": "key",
+    "name": "Enter",
+    "t": 6.6
+  },
+  {
+    "type": "type",
+    "text": "aligned right",
+    "every": 0.005,
+    "t": 6.85
+  },
+  {
+    "type": "key",
+    "name": "Escape",
+    "t": 7.1
+  },
+  {
+    "type": "key",
+    "name": "Escape",
+    "t": 7.35
+  }
+]
