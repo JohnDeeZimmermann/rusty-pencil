@@ -19,6 +19,8 @@ connected and where it is looking.
 - [ ] The agent can create, update, delete, select and connect elements, undo its own edits,
       and move the user's camera to a rect with an animation. Ctrl+Z undoes each agent call
       as one step.
+- [ ] The agent can open a scene or `.excalidraw` file by path and create an empty tab. A file
+      that is already open focuses its tab, as it does for the user.
 - [ ] A write fails with `busy` while the user is mid-gesture or typing, and with `stale`
       when `if_revision` no longer matches. The user's drag or text edit is never
       interrupted.
@@ -36,6 +38,9 @@ connected and where it is looking.
 | Transport | HTTP on localhost. With stdio the agent would start a new app process; it could never attach to the open window. |
 | Agent presence | Yes. Dashed outline of each captured rect, flash on changed elements. |
 | Camera | Agents may move the user's view (`reveal`), animated, never during a user gesture. |
+| Push notifications | None. Agents poll `get_view` and compare `revision`. |
+| Files and tabs | Agents may open files by path and create tabs. |
+| Sessions | One agent at a time. A second session is refused with `already_connected`. |
 
 ## Architecture
 
@@ -82,6 +87,12 @@ range). Every read returns the tab's `revision`. Coordinates are world points, y
   `world_rect` and `px_per_world`. The longest side defaults to 1568 px and is clamped; the
   theme follows the user's.
 
+**Tabs**
+
+- `open_file(path)`: opens a scene or `.excalidraw` file in a new tab, through the same flow as
+  the user's Open, and returns the tab id. A file that is already open focuses its tab.
+- `new_tab(title?)`: an empty tab, made active.
+
 **Editing** (each call is one undo step, labelled "Agent: …")
 
 - `create_elements([spec])`: rectangle, diamond, ellipse, line, arrow, text, frame. The server
@@ -127,23 +138,19 @@ a draft, a text session or a captured pointer.
 12. [ ] `create_elements`, `update_elements`, `delete_elements`, `select`, `undo`, with the
         `busy` and `stale` guards. Writes to parked tabs mark that tab dirty.
 13. [ ] `connect` via the existing binding code; `reveal` via the camera animation.
+14. [ ] `open_file` and `new_tab` through the existing open and tab flows. Errors (missing
+        file, bad format) come back as tool errors and as the usual status message.
 
 ### Phase 4: presence and polish
 
-14. [ ] Connection pill with Disconnect, built from `design.rs` tokens. Show it in light and
+15. [ ] Connection pill with Disconnect, built from `design.rs` tokens. Show it in light and
         dark mode, and check it in a screenshot.
-15. [ ] Dashed outline of each captured rect, fading out after about 3 s. Flash on elements
+16. [ ] Dashed outline of each captured rect, fading out after about 3 s. Flash on elements
         the agent changed. Both are live overlay values only, with no scene rebuild.
-16. [ ] Tool descriptions that teach the agent the coordinate model and the `busy` retry rule.
-17. [ ] `docs/mcp.md`: setup, the security model and a short example session.
-18. [ ] End-to-end proof: Claude Code connects, captures the viewport, draws a labelled
+17. [ ] Tool descriptions that teach the agent the coordinate model and the `busy` retry rule.
+18. [ ] `docs/mcp.md`: setup, the security model and a short example session.
+        Note that the agent can read any scene file the user can.
+19. [ ] End-to-end proof: Claude Code connects, captures the viewport, draws a labelled
         flowchart, and Ctrl+Z removes it step by step.
-
-## Open questions
-
-- Should the agent receive push notifications (selection or document changes) through MCP
-  resource subscriptions, or is polling `get_view` enough for v1?
-- Should an agent open files by path, or create new tabs? Left out of v1 for safety.
-- One agent at a time, or several sessions with separate presence colours?
 
 ## Notes
